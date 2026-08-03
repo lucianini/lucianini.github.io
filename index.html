@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV A&ntilde;os &middot; Luciana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;900&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #FF8FB4 0%, #FFD0DC 45%, #FCE1E4 100%);
+    background-attachment: fixed;
+    color: #9C7754;
+    overflow-x: hidden;
+  }
+
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #fff, #FFE9A8);
+    border-radius: 50%;
+    box-shadow: 0 0 8px 3px rgba(255, 233, 168, 0.9);
+    animation: twinkle 3.5s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.6); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 34px 20px 50px;
+    text-align: center;
+  }
+
+  .container::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 620px;
+    height: 340px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .crown { display: none; }
+
+  .top-orn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .top-orn span {
+    width: 70px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #C89B3C);
+  }
+  .top-orn span:last-child { background: linear-gradient(to left, transparent, #C89B3C); }
+  .top-orn i {
+    width: 7px;
+    height: 7px;
+    border: 1px solid #C89B3C;
+    transform: rotate(45deg);
+  }
+
+  .invite-title {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: #D5528F;
+    margin-bottom: 4px;
+  }
+
+  .script-de { 
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: #9A7B33;
+    transform: rotate(-6deg);
+    display: inline-block;
+    margin: 2px 6px;
+  }
+
+  .script-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.6rem;
+    color: #A8762B;
+    line-height: 1.1;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .number15 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 9rem;
+    line-height: 0.95;
+    color: #E2548F;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.75), 0 4px 14px rgba(210, 80, 140, 0.22);
+    margin: 14px 0 18px;
+  }
+
+  .month {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    color: #8C6B4A;
+    margin-bottom: 8px;
+  }
+
+  .date {
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: #8C6B4A;
+    margin-bottom: 22px;
+  }
+
+  .gold-line {
+    width: 120px;
+    height: 2px;
+    margin: 0 auto 22px;
+    background: linear-gradient(to right, transparent, #C89B3C, transparent);
+    position: relative;
+  }
+  .gold-line::before {
+    content: '\2726';
+    color: #C89B3C;
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(6px);
+    border-radius: 22px;
+    border: 1.5px solid #EFC4CF;
+    box-shadow: 0 14px 42px rgba(120, 30, 70, 0.20);
+    padding: 34px 34px 28px;
+    margin-top: 8px;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+    color: #C89B3C;
+    margin-bottom: 16px;
+  }
+
+  .timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 520px;
+    margin: 0 auto 30px;
+  }
+
+  .time-box {
+    min-width: 0;
+    background: linear-gradient(160deg, #ffffff, #FDd4DF);
+    border-radius: 16px;
+    border: 1.5px solid #F3B8C9;
+    padding: 18px 8px 14px;
+    box-shadow: 0 8px 18px rgba(225, 26, 121, 0.18);
+  }
+
+  .time-box .num {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2.6rem;
+    color: #E2548F;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .time-box .label {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #B08D6A;
+    margin-top: 6px;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .detail-item {
+    background: #fff;
+    border: 1px solid #F2D3DC;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .detail-item .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .detail-item .icon svg { display: block; }
+
+  .detail-item .label {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C89B3C;
+    margin-bottom: 3px;
+  }
+
+  .detail-item .value {
+    font-size: 1.08rem;
+    line-height: 1.35;
+    color: #9C7754;
+  }
+
+  .detail-item.full { grid-column: 1 / -1; align-items: center; justify-content: center; text-align: center; }
+
+  .rsvp {
+    margin-top: 24px;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    color: #9C7754;
+  }
+
+  .rsvp .phone {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #C89B3C;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  footer {
+    margin-top: 22px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: #C89B3C;
+  }
+
+  .ornament-bottom {
+    width: 160px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: linear-gradient(to right, transparent, #C89B3C, transparent);
+    position: relative;
+  }
+  .ornament-bottom::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border: 1px solid #C89B3C;
+    transform: rotate(45deg);
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    margin-left: -3.5px;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 12px 40px; }
+    .invite-title { font-size: 1.7rem; letter-spacing: 5px; }
+    .script-name { font-size: 2.6rem; }
+    .top-orn { margin-bottom: 4px; }
+    .date { font-size: 1.05rem; }
+    .card { padding: 26px 16px 22px; }
+    .timer { grid-template-columns: 1fr 1fr; max-width: 340px; gap: 10px; }
+    .time-box .num { font-size: 2.1rem; }
+    .details { grid-template-columns: 1fr; }
+    .detail-item.full { grid-column: auto; }
+    .rsvp { font-size: 1.05rem; }
+    .rsvp .phone { font-size: 1.2rem; }
+  }
+
+  @media (max-height: 850px) and (min-width: 601px) {
+    .container { padding: 16px 20px 24px; }
+    .top-orn { margin-bottom: 2px; }
+    .invite-title { font-size: 1.5rem; }
+    .script-name { font-size: 2.2rem; }
+    .date { font-size: 1.05rem; margin-bottom: 10px; }
+    .gold-line { margin-bottom: 10px; }
+    .card { padding: 20px 30px 16px; }
+    .section-label { margin-bottom: 10px; }
+    .timer { gap: 10px; margin-bottom: 14px; }
+    .time-box { padding: 8px 8px 6px; }
+    .time-box .num { font-size: 1.9rem; }
+    .details { gap: 8px; }
+    .detail-item { padding: 8px 12px; }
+    .rsvp { margin-top: 12px; font-size: 1.05rem; }
+    .rsvp .phone { font-size: 1.1rem; }
+    footer { margin-top: 10px; font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="sparkles"></div>
+
+<div class="container">
+  <div class="top-orn">
+    <span></span><i></i><span></span>
+  </div>
+  <div class="invite-title">Mis 15 A&ntilde;os</div>
+  <div><span class="script-name">de</span></div>
+  <div class="script-name">Luciana Acosta</div>
+
+  <div class="date">08 de Agosto de 2026</div>
+
+  <div class="gold-line"></div>
+
+  <div class="card">
+    <div class="section-label">Falta muy poco para mi gran fiesta</div>
+    <div class="timer">
+      <div class="time-box"><div class="num" id="days">0</div><div class="label">D&iacute;as</div></div>
+      <div class="time-box"><div class="num" id="hours">0</div><div class="label">Horas</div></div>
+      <div class="time-box"><div class="num" id="minutes">0</div><div class="label">Minutos</div></div>
+      <div class="time-box"><div class="num" id="seconds">0</div><div class="label">Segundos</div></div>
+    </div>
+
+    <div class="details">
+      <div class="detail-item">
+        <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C89B3C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><div class="label">Lugar</div><div class="value">Hogar Canario Venezolano<br>Sal&oacute;n Archipi&eacute;lago, El Para&iacute;so</div></div>
+      </div>
+      <div class="detail-item">
+        <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C89B3C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><div class="label">Hora</div><div class="value">7:00 P.M. (19:00 hrs)</div></div>
+      </div>
+      <div class="detail-item">
+        <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C89B3C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <div><div class="label">Regalos</div><div class="value">Lluvia de sobres</div></div>
+      </div>
+      <div class="detail-item">
+        <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C89B3C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 2-1 4.5h-3L9.5 5 12 3z"/><path d="M10.5 9.5H13l3 2.5-2.5 8h-3L8 12l2.5-2.5z"/></svg></span>
+        <div><div class="label">C&oacute;digo de Vestimenta</div><div class="value">Sport Elegante</div></div>
+      </div>
+      <div class="detail-item full">
+        <span class="icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C89B3C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4-2 1.5a13 13 0 0 0 6 6l1.5-2 4 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+        <div><div class="label">Confirmaci&oacute;n de Asistencia (RSVP)</div><div class="value"><strong style="font-family:'Playfair Display',serif;color:#C89B3C;">+58 416 7055434</strong></div></div>
+      </div>
+    </div>
+
+    <footer>&iexcl;No puedes faltar!</footer>
+    <div class="ornament-bottom"></div>
+  </div>
+</div>
+
+<script>
+  const targetDate = new Date('2026-08-08T19:00:00').getTime();
+
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = Math.max(0, targetDate - now);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = hours;
+    document.getElementById('minutes').textContent = minutes;
+    document.getElementById('seconds').textContent = seconds;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  const sparkleBox = document.getElementById('sparkles');
+  for (let i = 0; i < 22; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = Math.random() * 3.5 + 's';
+    sparkleBox.appendChild(s);
+  }
+</script>
+</body>
+</html>

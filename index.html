@@ -10,6 +10,13 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
   body {
     font-family: 'Cormorant Garamond', Georgia, serif;
     min-height: 100vh;
@@ -17,6 +24,7 @@
     background-attachment: fixed;
     color: #9C7754;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .sparkle {
@@ -51,7 +59,7 @@
     top: -20px;
     left: 50%;
     transform: translateX(-50%);
-    width: 620px;
+    width: min(620px, 100%);
     height: 340px;
     background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
     pointer-events: none;
